@@ -16,6 +16,27 @@ class ArticleRepository extends ServiceEntityRepository
         parent::__construct($registry, Article::class);
     }
 
+    public function findByCategory(string $categoryName):array{
+        return $this->createQueryBuilder('a')
+        ->innerJoin('a.categories', 'categories')
+        ->where('categories.name = :category')
+        ->setParameter('category', $categoryName)
+        ->orderBy('a.createdAt', 'DESC')
+        ->getQuery()
+        ->getResult();
+
+    }
+    public function findAllOrderedByDate():array{
+        return $this->createQueryBuilder('a')
+        ->leftJoin('a.categories', 'categories')
+        ->addSelect('categories')
+        ->innerJoin('a.author', 'user')
+        ->addSelect('user')
+        ->orderBy('a.createdAt', 'DESC')
+        ->getQuery()
+        ->getResult();
+    }
+
 //    /**
 //     * @return Article[] Returns an array of Article objects
 //     */
