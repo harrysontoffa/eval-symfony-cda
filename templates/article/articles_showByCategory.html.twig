@@ -1,0 +1,21 @@
+{% extends "base.html.twig" %}
+
+{% block body %}
+<ul  style="display: flex; flex-direction: column; gap: 15px;" >
+  {% for item in  ArticlesByCategory %}
+  <li> <div>
+     <strong>Title: </strong> {{ item.title }}
+    <br>
+    <strong>Content: </strong> {{ item.content }}
+    <br>
+    <strong>Author: </strong> {{ item.author.username }}
+    <br>
+    <strong>Category:  </strong>{% for category in item.categories %} {{ category.name }}   {% endfor %}
+    <br>
+    <strong>Date: </strong>{{ item.createdAt| date('d/m/Y') }}
+
+  </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock body %}

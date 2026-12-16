@@ -1,0 +1,19 @@
+{% extends "base.html.twig" %}
+
+{% block body %}
+
+
+ <div>
+     <strong>Title: </strong> {{ article.title }}
+    <br>
+    <strong>Content: </strong> {{ article.content }}
+    <br>
+    <strong>Author: </strong> {{ article.author.username }}
+    <br>
+    <strong>Category:  </strong>{% for category in article.categories %} {{ category.name }}   {% endfor %}
+    <br>
+    <strong>Date: </strong>{{ article.createdAt| date('d/m/Y') }}
+
+  </div>
+
+{% endblock body %}
