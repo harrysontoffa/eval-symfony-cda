@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Article;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -25,6 +26,16 @@ class ArticleRepository extends ServiceEntityRepository
         ->getQuery()
         ->getResult();
 
+    }
+    public function findByAuthor(User $author):array{
+        return $this->createQueryBuilder('a')
+        ->where('a.author = :author')
+        ->setParameter('author', $author)
+        ->leftJoin('a.categories', 'categories')
+        ->addSelect('categories')
+        ->orderBy('a.createdAt', 'DESC')
+        ->getQuery()
+        ->getResult();
     }
     public function findAllOrderedByDate():array{
         return $this->createQueryBuilder('a')

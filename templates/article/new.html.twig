@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel article{% endblock %}
+
+{% block body %}
+    <h1>Créer un article</h1>
+    {{ form_start(newArticleform) }}
+        {{ form_errors(newArticleform) }}
+        {{ form_row(newArticleform.title) }}
+        {{ form_row(newArticleform.content) }}
+        {{ form_row(newArticleform.categories) }}
+
+        <button type="submit">Publier</button>
+    {{ form_end(newArticleform) }}
+
+    <a href="{{ path('app_mes_articles') }}">Retour à la liste</a>
+{% endblock %}
